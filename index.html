@@ -320,19 +320,8 @@ footer .wrap { padding-block: 22px 30px; display: grid; gap: 16px; }
       '<ellipse cx="33" cy="90" rx="31" ry="12" fill="#8a7d6c"/><ellipse cx="33" cy="88" rx="31" ry="12" fill="#d9cbb3"/><ellipse cx="33" cy="88" rx="22" ry="8" fill="#efe6d6"/>' +
       food + '</svg>';
   }
-  function dadinho() {
-    var c = '';
-    [[12, 72], [26, 74], [40, 72], [19, 62], [33, 62], [26, 52]].forEach(function (p) {
-      c += '<rect x="' + p[0] + '" y="' + p[1] + '" width="13" height="12" rx="2" fill="#d99a3c"/><rect x="' + p[0] + '" y="' + p[1] + '" width="13" height="4" rx="2" fill="#f2c779"/>';
-    });
-    return plate(c);
-  }
-  function xoripan() {
-    return plate('<path d="M6 78c0-10 12-14 27-14s27 4 27 14c0 4-4 6-8 6H14c-4 0-8-2-8-6Z" fill="#c9853f"/>' +
-      '<rect x="3" y="70" width="60" height="9" rx="4.5" fill="#8a3b1f"/>' +
-      '<path d="M10 68c0-8 10-12 23-12s23 4 23 12Z" fill="#e0a55a"/>' +
-      '<g fill="#5f8a3a"><circle cx="16" cy="72" r="1.5"/><circle cx="28" cy="71" r="1.3"/><circle cx="40" cy="73" r="1.5"/><circle cx="51" cy="71" r="1.3"/></g>');
-  }
+
+
   function guacamole() {
     return plate('<path d="M14 70h38l-4 16H18Z" fill="#6b4a2f"/>' +
       '<path d="M15 71c2-10 10-14 18-14s16 4 18 14Z" fill="#7fae3e"/>' +
@@ -350,7 +339,7 @@ footer .wrap { padding-block: 22px 30px; display: grid; gap: 16px; }
   }
 
   var art = {
-    chopp: '<img class="photo" src="chopp.jpg" alt="Copo de chopp com o logo do Caverna" loading="lazy">', dadinho: dadinho(), xoripan: xoripan(), guacamole: guacamole(), tabua: tabua(),
+    chopp: '<img class="photo" src="chopp.jpg" alt="Copo de chopp com o logo do Caverna" loading="lazy">', guacamole: guacamole(), tabua: tabua(),
     original: bottle({ glass: '#5a3210', label: '#efe6d6', band: '#b8862b' }),
     heineken: bottle({ glass: '#1f5a2a', label: '#f0efe6', band: '#1f5a2a', star: '#c8202f', cap: '#c8c8c8' }),
     amstel: bottle({ glass: '#5a3210', label: '#b0242b', band: '#efe6d6' }),
