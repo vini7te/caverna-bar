@@ -262,6 +262,22 @@ footer .wrap { padding-block: 22px 30px; display: grid; gap: 16px; }
       '<rect x="' + x + '" y="' + (top + (o.big ? 46 : 40)) + '" width="' + w + '" height="' + (o.big ? 26 : 20) + '" fill="' + o.label + '"/>' +
       '<rect x="' + (x + 4) + '" y="' + (top + 30) + '" width="3" height="' + (o.big ? 70 : 46) + '" rx="1.5" fill="#fff" opacity=".22"/></svg>';
   }
+  function can(o) {
+    // lata 350 ml: o.body, o.band
+    return '<svg viewBox="0 0 66 120" aria-hidden="true">' +
+      '<rect x="20" y="30" width="26" height="6" rx="2" fill="#c8c8c8"/>' +
+      '<rect x="17" y="35" width="32" height="78" rx="5" fill="' + o.body + '"/>' +
+      '<rect x="17" y="62" width="32" height="18" fill="' + o.band + '"/>' +
+      '<rect x="21" y="40" width="3" height="68" rx="1.5" fill="#fff" opacity=".2"/></svg>';
+  }
+  function bombom() {
+    // bombom embrulhado
+    return '<svg viewBox="0 0 66 120" aria-hidden="true">' +
+      '<path d="M8 50l14 10-14 10Zm50 0L44 60l14 10Z" fill="#c9a54a"/>' +
+      '<circle cx="33" cy="60" r="14" fill="#c8202f"/>' +
+      '<path d="M22 54c6-4 16-4 22 0" stroke="#f1d27a" stroke-width="2" fill="none"/>' +
+      '<circle cx="28" cy="55" r="3" fill="#fff" opacity=".25"/></svg>';
+  }
   function bucket() {
     // balde com 5 long necks
     var necks = '';
@@ -339,6 +355,10 @@ footer .wrap { padding-block: 22px 30px; display: grid; gap: 16px; }
     heineken: bottle({ glass: '#1f5a2a', label: '#f0efe6', band: '#1f5a2a', star: '#c8202f', cap: '#c8c8c8' }),
     amstel: bottle({ glass: '#5a3210', label: '#b0242b', band: '#efe6d6' }),
     ln: bottle({ glass: '#1f5a2a', label: '#f0efe6', band: '#1f5a2a', star: '#c8202f', cap: '#c8c8c8', slim: true }),
+    bud: bottle({ glass: '#5a3210', label: '#c8202f', band: '#f0efe6', cap: '#c8c8c8', slim: true }),
+    gas: pet({ liquid: '#b9dcd0', label: '#2b8c6a', cap: '#2b8c6a' }),
+    tonica: can({ body: '#e9e4d6', band: '#2b6c99' }),
+    bombom: bombom(),
     gin: cup({ top: '#ff7a8a', bottom: '#b23a7a', ice: '#ffd2dc' }),
     whisky: cup({ top: '#f3c25b', bottom: '#a8601c', ice: '#fff6e0' }),
     agua: pet({ liquid: '#9cc7dd', label: '#2b6c99', cap: '#2b6c99' }),
@@ -354,13 +374,15 @@ footer .wrap { padding-block: 22px 30px; display: grid; gap: 16px; }
   var cats = [
     { id: 'cervejas', tab: 'Chopp e cervejas', title: 'Chopp e cervejas', sub: 'gelada no ponto', note: 'Chopp tirado na hora e cerveja servida trincando.', items: [
       { code: 'H1', name: 'Chopp Pilsen 500 ml', price: 13.9, img: 'chopp.jpg', fit: 'contain', pos: '50% 100%', alt: 'Copo de chopp com o logo do Caverna', desc: 'Chopp pilsen leve e refrescante, gelado e com colarinho cremoso.', specs: ['Pilsen', '500 ml', 'Copo'], chips: [['hot', 'Novo']] },
-      { code: 'C1', name: 'Antarctica Original 600 ml', price: 15, img: 'img/original-600.webp', alt: 'Garrafa de Antarctica Original 600 ml com copo', desc: 'Puro malte com corpo médio e amargor leve. A clássica de boteco, que vai bem com qualquer petisco.', specs: ['600 ml', 'Puro malte', 'Garrafa'] },
+      { code: 'C1', name: 'Antarctica Original 600 ml', price: 12.9, img: 'img/original-600.webp', alt: 'Garrafa de Antarctica Original 600 ml com copo', desc: 'Puro malte com corpo médio e amargor leve. A clássica de boteco, que vai bem com qualquer petisco.', specs: ['600 ml', 'Puro malte', 'Garrafa'] },
       { code: 'C2', name: 'Heineken 600 ml', price: 18, img: 'img/heineken-600.webp', alt: 'Garrafa de Heineken 600 ml com copo', desc: 'Lager puro malte de origem holandesa, com final seco e refrescante.', specs: ['600 ml', 'Puro malte', 'Garrafa'], chips: [['hot', 'Destaque']] },
       { code: 'C3', name: 'Amstel', price: 15, art: 'amstel', desc: 'Lager leve e fácil de beber, para quem vai ficar a noite inteira.', specs: ['Lager', 'Leve'] },
       { code: 'L1', name: 'Heineken Long Neck', price: 11, img: 'img/heineken-ln.webp', alt: 'Long neck de Heineken', desc: 'A mesma Heineken em garrafa individual. Boa para quem prefere não dividir.', specs: ['Long neck', 'Puro malte'] },
-      { code: 'L2', name: 'Corona Extra Long Neck', price: 12, img: 'img/corona-ln.webp', alt: 'Long neck de Corona Extra com limão', desc: 'Cerveja mexicana leve, servida com uma fatia de limão no gargalo.', specs: ['Long neck', 'Com limão'] }
+      { code: 'L2', name: 'Corona Extra Long Neck', price: 12, img: 'img/corona-ln.webp', alt: 'Long neck de Corona Extra com limão', desc: 'Cerveja mexicana leve, servida com uma fatia de limão no gargalo.', specs: ['Long neck', 'Com limão'] },
+      { code: 'L3', name: 'Budweiser Long Neck', price: 10, art: 'bud', desc: 'Lager americana leve e refrescante, em garrafa individual.', specs: ['Long neck', 'Lager'] }
     ] },
     { id: 'drinks', tab: 'Drinks e whisky', title: 'Drinks e whisky', sub: 'feitos na hora', note: 'Montados no balcão na hora do pedido.', items: [
+      { code: 'D0', name: 'Caipirinha 2 por R$ 24,90', price: 24.9, img: 'img/caipirinha.webp', alt: 'Caipirinha de limão no copo do Caverna', desc: 'Promoção: duas caipirinhas de limão por R$ 24,90.', specs: ['2 caipirinhas', 'Limão'], chips: [['hot', 'Promoção']] },
       { code: 'D1', name: 'Caipirinha de cachaça', price: 16, img: 'img/caipirinha.webp', alt: 'Caipirinha de limão no copo do Caverna', desc: 'Limão, açúcar, cachaça e gelo, do jeito clássico.', specs: ['Limão', 'Cachaça'] },
       { code: 'D2', name: 'Caipirinha de vodka', price: 19, img: 'img/caipirinha.webp', alt: 'Caipirinha de limão no copo do Caverna', desc: 'Limão, açúcar, vodka e gelo.', specs: ['Limão', 'Vodka'] },
       { code: 'D3', name: 'Covarde', price: 25, img: 'img/covarde.webp', alt: 'Drink Covarde com whisky e laranja', desc: 'Drink à base de whisky.', specs: ['Whisky'], chips: [['hot', 'Da casa']] },
@@ -382,13 +404,18 @@ footer .wrap { padding-block: 22px 30px; display: grid; gap: 16px; }
       { code: 'T4', name: 'Tábua de frios', art: 'tabua', desc: 'Seleção de frios servida na tábua, para beliscar com a turma.', specs: ['Para dividir', 'Tábua'] }
     ] },
     { id: 'combos', tab: 'Combos', title: 'Combos', sub: 'para a mesa', note: 'Pague menos pedindo junto.', items: [
-      { code: 'K1', name: 'Balde Long Neck', price: 45, from: 55, art: 'balde', desc: '5 Heineken long neck no balde com gelo.', specs: ['5 long necks', 'Balde com gelo'], prov: true },
+      { code: 'K1', name: 'Balde Long Neck', price: 54.9, art: 'balde', desc: '5 long necks no balde com gelo.', specs: ['5 long necks', 'Balde com gelo'] },
       { code: 'K2', name: 'Trio 600', price: 42, from: 45, art: 'trio', desc: '3 cervejas 600 ml à sua escolha (Original, Heineken ou Amstel), podendo misturar.', specs: ['3 × 600 ml', 'Mistura liberada'], prov: true },
       { code: 'K3', name: 'Dupla de Copão', price: 45, from: 50, art: 'duo', weekend: true, desc: '2 copões de gin, cada um com o gelo saborizado que quiser.', specs: ['2 × 700 ml'], prov: true }
     ] },
     { id: 'semalcool', tab: 'Sem álcool', title: 'Sem álcool', sub: '', note: 'Para quem está dirigindo ou só quer se refrescar.', items: [
-      { code: 'S1', name: 'Água mineral', price: 5, art: 'agua', desc: 'Garrafa de 500 ml, gelada.', specs: ['500 ml'], prov: true },
+      { code: 'S1', name: 'Água mineral', price: 5, art: 'agua', desc: 'Garrafa de 500 ml, gelada.', specs: ['500 ml'] },
+      { code: 'S3', name: 'Água com gás', price: 7.9, art: 'gas', desc: 'Garrafa de 500 ml, gelada.', specs: ['500 ml', 'Com gás'] },
+      { code: 'S4', name: 'Água tônica lata', price: 15.9, art: 'tonica', desc: 'Lata de 350 ml, gelada. Vai bem com a dose de gin.', specs: ['Lata', '350 ml'] },
       { code: 'S2', name: 'Coca-Cola 2 L', price: 16, art: 'coca', desc: 'Garrafa de 2 litros para dividir na mesa, com copos.', specs: ['2 L', 'Para dividir'], prov: true }
+    ] },
+    { id: 'doces', tab: 'Doces', title: 'Doces', sub: '', note: 'Para fechar a noite com um docinho.', items: [
+      { code: 'B1', name: 'Bombom Sonho de Valsa', price: 4, art: 'bombom', desc: 'O clássico bombom de castanha de caju com chocolate.', specs: ['Unidade'] }
     ] }
   ];
   // destaques: apontam para itens do catálogo pelo código (preço e foto vêm do item)
